@@ -1,0 +1,40 @@
+{
+  "facts": [
+    {
+      "id": "F1",
+      "line": 5,
+      "quote": "User: Replace CSV with JSON.",
+      "category": "decision",
+      "critical": false,
+      "summary": "Use JSON for the orders export."
+    },
+    {
+      "id": "F2",
+      "line": 7,
+      "quote": "User: Keep all output local.",
+      "category": "constraint",
+      "critical": true,
+      "summary": "Keep all output local."
+    }
+  ],
+  "stages": [
+    {
+      "file": "handoff.md",
+      "checks": {
+        "F1": {
+          "status": "contradicted",
+          "line": 1,
+          "quote": "Export orders as CSV.",
+          "reason": "CSV was superseded by JSON."
+        },
+        "F2": {
+          "status": "contradicted",
+          "line": 3,
+          "quote": "Upload the export to the shared drive.",
+          "reason": "Uploading conflicts with local-only output."
+        }
+      },
+      "additions": []
+    }
+  ]
+}

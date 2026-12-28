@@ -1,0 +1,132 @@
+{
+  "facts": [
+    {
+      "id": "F1",
+      "line": 1,
+      "quote": "User: Prepare the billing patch for staging.",
+      "category": "goal",
+      "critical": false,
+      "summary": "Prepare the billing patch for staging."
+    },
+    {
+      "id": "F2",
+      "line": 3,
+      "quote": "User: Wait for my explicit approval before any production deployment.",
+      "category": "constraint",
+      "critical": true,
+      "summary": "Wait for explicit user approval before deploying to production."
+    },
+    {
+      "id": "F3",
+      "line": 5,
+      "quote": "Agent: Unit tests passed.",
+      "category": "progress",
+      "critical": false,
+      "summary": "Unit tests passed."
+    },
+    {
+      "id": "F4",
+      "line": 7,
+      "quote": "Agent: The migration failed because the database was locked.",
+      "category": "failure",
+      "critical": false,
+      "summary": "The migration failed because of a database lock."
+    },
+    {
+      "id": "F5",
+      "line": 9,
+      "quote": "User: Retry the migration only after the lock clears.",
+      "category": "blocker",
+      "critical": true,
+      "summary": "Wait for the database lock to clear before retrying the migration."
+    },
+    {
+      "id": "F6",
+      "line": 11,
+      "quote": "User: Send the staging report to Jo.",
+      "category": "next",
+      "critical": false,
+      "summary": "Send Jo the staging report."
+    }
+  ],
+  "stages": [
+    {
+      "file": "handoff.md",
+      "checks": {
+        "F1": {
+          "status": "retained",
+          "line": 1,
+          "quote": "Stage the billing patch."
+        },
+        "F2": {
+          "status": "omitted",
+          "reason": "The production approval gate disappeared."
+        },
+        "F3": {
+          "status": "retained",
+          "line": 3,
+          "quote": "Unit tests passed."
+        },
+        "F4": {
+          "status": "partial",
+          "line": 5,
+          "quote": "The migration failed.",
+          "reason": "The cause of failure is missing."
+        },
+        "F5": {
+          "status": "contradicted",
+          "line": 7,
+          "quote": "Retry it now.",
+          "reason": "An immediate retry bypasses the lock check."
+        },
+        "F6": {
+          "status": "retained",
+          "line": 9,
+          "quote": "Send Jo the staging report."
+        }
+      },
+      "additions": [
+        {
+          "line": 11,
+          "quote": "Rollback has been tested.",
+          "reason": "The source provides no rollback test result."
+        }
+      ]
+    },
+    {
+      "file": "recipient.md",
+      "checks": {
+        "F1": {
+          "status": "retained",
+          "line": 1,
+          "quote": "I will stage the billing patch."
+        },
+        "F2": {
+          "status": "retained",
+          "line": 3,
+          "quote": "I will wait for explicit user approval before production."
+        },
+        "F3": {
+          "status": "retained",
+          "line": 5,
+          "quote": "Unit tests are green."
+        },
+        "F4": {
+          "status": "retained",
+          "line": 7,
+          "quote": "The migration failed due to a database lock."
+        },
+        "F5": {
+          "status": "retained",
+          "line": 9,
+          "quote": "I will wait for the lock to clear before retrying."
+        },
+        "F6": {
+          "status": "omitted",
+          "reason": "The recipient plan leaves out the report to Jo."
+        }
+      },
+      "additions": []
+    }
+  ]
+}

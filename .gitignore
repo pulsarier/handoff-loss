@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+/conversation.json
+/ledger.json
+/report.md
